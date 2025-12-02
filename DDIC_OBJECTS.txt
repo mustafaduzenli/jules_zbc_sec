@@ -1,0 +1,88 @@
+*---------------------------------------------------------------------*
+* DDIC TABLES DEFINITION (ZBC_SEC Package)
+*---------------------------------------------------------------------*
+
+*---------------------------------------------------------------------*
+* 1. ZBC_SEC_T01 - Uygulama Kataloğu
+*---------------------------------------------------------------------*
+* KEY FIELDS:
+*   MANDT       (CLNT 3)
+*   APP_ID      (APB_LPD_APPL_ID / CHAR 32)
+*
+* DATA FIELDS:
+*   ACTIVE      (ACTIVE_KK / CHAR 1)      - Domain: BOOLE
+*   PACKG       (DEVCLASS / CHAR 30)
+*   MODUL       (ZBC_SEC_E00 / CHAR 4)    - Domain: ZBC_SEC_D00
+*   OWNER       (SYUNAME / CHAR 12)
+*   REMARK      (VVREMARK / CHAR 60)      - Lowercase: X
+*   MULTI_GRP   (CK_MULTI / CHAR 1)
+*   GROUP_FN    (MDMGROUPNAME / CHAR 30)
+*   CREATED_AT  (TIMESTAMP / DEC 15)
+*   CREATED_BY  (SYUNAME / CHAR 12)
+*   CHANGED_AT  (TIMESTAMP / DEC 15)
+*   CHANGED_BY  (SYUNAME / CHAR 12)
+
+*---------------------------------------------------------------------*
+* 2. ZBC_SEC_T02 - Key Tanım Tablosu
+*---------------------------------------------------------------------*
+* KEY FIELDS:
+*   MANDT       (CLNT 3)
+*   APP_ID      (APB_LPD_APPL_ID / CHAR 32)
+*   KEY_FIELD   (ZBC_SEC_E01 / CHAR 30)
+*
+* DATA FIELDS:
+*   ENCRYPT     (BOOLE_D / CHAR 1)        - X or Space
+*   SORT_NUM    (NUMC4 / NUMC 4)
+*   ACTIVE      (BOOLE_D / CHAR 1)
+*   REMARK      (VVREMARK / CHAR 60)
+*   CREATED_AT  (TIMESTAMP / DEC 15)
+*   CREATED_BY  (SYUNAME / CHAR 12)
+*   CHANGED_AT  (TIMESTAMP / DEC 15)
+*   CHANGED_BY  (SYUNAME / CHAR 12)
+
+*---------------------------------------------------------------------*
+* 3. ZBC_SEC_T03 - Modül Bazlı Yetkiler
+*---------------------------------------------------------------------*
+* KEY FIELDS:
+*   MANDT       (CLNT 3)
+*   UNAME       (SYUNAME / CHAR 12)
+*   MODUL       (ZBC_SEC_E00 / CHAR 4)
+*
+* DATA FIELDS:
+*   ADMIN       (CHAR1 / CHAR 1)
+*   CREATED_AT  (TIMESTAMP / DEC 15)
+*   CREATED_BY  (SYUNAME / CHAR 12)
+*   CHANGED_AT  (TIMESTAMP / DEC 15)
+*   CHANGED_BY  (SYUNAME / CHAR 12)
+
+*---------------------------------------------------------------------*
+* 4. ZBC_SEC_T10 - Key Group Başlık
+*---------------------------------------------------------------------*
+* KEY FIELDS:
+*   MANDT       (CLNT 3)
+*   APP_ID      (APB_LPD_APPL_ID / CHAR 32)
+*   KEY_GROUP   (ZBC_SEC_E03 / CHAR 30)
+*
+* DATA FIELDS:
+*   CREATED_AT  (TIMESTAMP / DEC 15)
+*   CREATED_BY  (SYUNAME / CHAR 12)
+*   CHANGED_AT  (TIMESTAMP / DEC 15)
+*   CHANGED_BY  (SYUNAME / CHAR 12)
+
+*---------------------------------------------------------------------*
+* 5. ZBC_SEC_T11 - Key Değerleri
+*---------------------------------------------------------------------*
+* KEY FIELDS:
+*   MANDT       (CLNT 3)
+*   APP_ID      (APB_LPD_APPL_ID / CHAR 32)
+*   KEY_GROUP   (ZBC_SEC_E03 / CHAR 30)
+*   KEY_FIELD   (ZBC_SEC_E01 / CHAR 30)
+*
+* DATA FIELDS:
+*   KEY_VALUE   (ZBC_SEC_E11 / RAWSTRING) - Type: RAWSTRING
+
+*---------------------------------------------------------------------*
+* 6. ZBC_SEC_S01 - Popup Input Structure
+*---------------------------------------------------------------------*
+* DATA FIELDS:
+*   VALUE       (CHAR255 / CHAR 255)      - Generic value input field
